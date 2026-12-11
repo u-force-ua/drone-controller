@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 namespace UForce.FpvFlight.Video
 {
 	// The FPV drone video of one camera, ported from Interceptor Drones (FpvCameraLook, EffectsRawImage, CameraNoiseEffect):
-	// lens water, fisheye, auto exposure, glow and sun veil, analog or digital development, radio interference, static,
+	// lens water and mud, fisheye, auto exposure, glow and sun veil, analog or digital development, radio interference, static,
 	// thermal and night modes, and the OSD on top. FpvVideoRendererFeature draws it into the camera's own target, so it
 	// reaches any RenderTexture output (web page, second monitor) as one finished picture.
 	[DisallowMultipleComponent]
@@ -31,6 +31,7 @@ namespace UForce.FpvFlight.Video
 		private static readonly int r_lensDropSnowId = Shader.PropertyToID("_LensDropSnow");
 		private static readonly int r_lensDropCountId = Shader.PropertyToID("_LensDropCount");
 		private static readonly int r_lensWetnessId = Shader.PropertyToID("_LensWetness");
+		private static readonly int r_lensDirtId = Shader.PropertyToID("_LensDirt");
 		private static readonly int r_interferenceId = Shader.PropertyToID("_FpvVideoInterference");
 		private static readonly int r_noiseIntensityId = Shader.PropertyToID("_NoiseIntensity");
 		private static readonly int r_noiseSpeedId = Shader.PropertyToID("_Speed");
@@ -259,6 +260,17 @@ namespace UForce.FpvFlight.Video
 		public void ClearLensWater()
 		{
 			SetLensWater(r_emptyLensDrops, r_emptyLensDrops, r_emptyLensDrops, 0, 0f);
+		}
+
+		// Mud on the lens: amount 0 is clean, 1 the most the lens gets; the seed keeps the pattern of one lens.
+		public void SetLensDirt(float amount, float seed)
+		{
+			if (_material == null)
+			{
+				return;
+			}
+
+			_material.SetVector(r_lensDirtId, new Vector4(Mathf.Clamp01(amount), seed, 0f, 0f));
 		}
 
 		// light: xy sun on screen (through the lens), z how much the camera faces it, w daylight.

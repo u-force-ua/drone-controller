@@ -1,4 +1,4 @@
-// FPV drone video, ported from Interceptor Drones (EffectsRawImage): lens water, FPV camera look (fisheye, exposure,
+// FPV drone video, ported from Interceptor Drones (EffectsRawImage): lens water and mud, FPV camera look (fisheye, exposure,
 // glow, analog/digital), radio interference, static noise, thermal and night modes, and the OSD on top.
 // FpvVideoRenderPass blits the post-processed camera picture through pass 0; pass 1 downsamples it for exposure metering.
 Shader "UForce/FPV Flight/Video"
@@ -55,6 +55,7 @@ Shader "UForce/FPV Flight/Video"
 
             #include "FpvCamera.hlsl"
             #include "FpvLensWater.hlsl"
+            #include "FpvLensDirt.hlsl"
             #include "FpvAnalogInterference.hlsl"
 
             float FpvRand(float2 co)
@@ -127,8 +128,8 @@ Shader "UForce/FPV Flight/Video"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 float2 uv = input.texcoord;
 
-                // The picture through the water on the lens; the radio interference goes on top.
-                float4 baseColor = FpvLensWater(uv);
+                // The picture through the water and the mud on the lens; the radio interference goes on top.
+                float4 baseColor = FpvLensDirt(uv, FpvLensWater(uv));
                 // The frame is developed like an FPV camera; interference and OSD go over it.
                 float2 sceneUV = FpvLensUV(uv);
                 baseColor.rgb = FpvDevelop(baseColor.rgb, uv, sceneUV);

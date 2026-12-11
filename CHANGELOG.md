@@ -15,6 +15,7 @@
 - Mavic 3T drone type (`Mavic3T_Type`, prefab `CameraDroneMavic3T`) with a stand-in model, built by `FpvCameraDroneBuilder`.
 - Handover of a drone in the air to another flight core, for example to another pilot over a network: `FpvFlightController.CaptureHandover` / `RestoreHandover` with `FlightHandoverState` (armed state, motor output, battery charge and used mAh, the last radio frame, a camera drone's flight and home point, the body's velocities). The drone stays armed until the new radio's arm switch is first seen on, and flies on the last frame until the new pilot's frames arrive; `RcInputReader.ContinueArmedFlight` holds the keyboard and gamepad arm switch on and starts from the old pilot's throttle. Rate loops, failsafe timers and an automatic return or landing start afresh.
 
+- Mud on the camera lens: `FpvVideoCamera.SetLensDirt` draws soft brown blots, spatter and a film over the picture, denser at the bottom, as on a camera low over the ground. Off until set, so drones look as before.
 - FPV video (`Video`) and the Interceptor Drones OSD (`Osd`), ported from Interceptor Drones. `FpvVideoNoSignal` draws the no-signal static into a video output.
 - OSD independent of the signal: with `FpvVideoCamera.IsOsdAffectedBySignal` off (`SetOsdAffectedBySignal`), the OSD stays clean over the interference and the static instead of fading with the picture, and gets a dark edge that grows with the interference, so white text stays readable over bright static. `FpvVideoNoSignal.Render` takes an OSD texture to draw over the static, and `FpvOsdCamera.Texture` gives the last OSD picture.
 - Radio channels as in Interceptor Drones' TX12 layout: payload arm (SF), detonate (SD), camera tilt (SC, 3 positions), thermal (SA), with gamepad and keyboard bindings. `RcAuxState`, press counters and `SwitchChanged`.
@@ -39,6 +40,7 @@
 
 ### Changed
 
+- The lens holds up to 16 drops at once (`FpvVideoCamera.MAX_LENS_DROPS`), for a camera that takes more rain; a `FpvLensRain` keeps its own `_maxVisible`, so the drones that set 8 show as before.
 - Airframe presets moved from the Airframe Presets sample into `Runtime/DroneTypes`; the sample is gone.
 - Gamepad throttle follows the stick position, as in Interceptor Drones.
 - `FpvOsdView`:

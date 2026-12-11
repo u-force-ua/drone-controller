@@ -40,6 +40,7 @@
 
 ### Changed
 
+- The lens holds up to 16 drops at once (`FpvVideoCamera.MAX_LENS_DROPS`), for a camera that takes more rain; a `FpvLensRain` keeps its own `_maxVisible`, so the drones that set 8 show as before.
 - Airframe presets moved from the Airframe Presets sample into `Runtime/DroneTypes`; the sample is gone.
 - Gamepad throttle follows the stick position, as in Interceptor Drones.
 - `FpvOsdView`:

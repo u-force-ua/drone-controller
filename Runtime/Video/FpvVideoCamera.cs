@@ -13,7 +13,7 @@ namespace UForce.FpvFlight.Video
 	[RequireComponent(typeof(Camera))]
 	public sealed class FpvVideoCamera : MonoBehaviour
 	{
-		public const int MAX_LENS_DROPS = 8;
+		public const int MAX_LENS_DROPS = 16;
 
 		private const string SHADER_NAME = "UForce/FPV Flight/Video";
 		private const int METER_WIDTH = 32;

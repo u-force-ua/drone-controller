@@ -10,7 +10,7 @@
 #ifndef UFORCE_FPV_LENS_WATER_INCLUDED
 #define UFORCE_FPV_LENS_WATER_INCLUDED
 
-#define FPV_LENS_MAX_DROPS 8
+#define FPV_LENS_MAX_DROPS 16
 
 // xy: centre in UV, z: radius in frame heights, w: visibility.
 float4 _LensDrops[FPV_LENS_MAX_DROPS];

@@ -50,7 +50,9 @@ float4 FpvLensDirtOver(float2 uv, float4 colour)
     float amount = saturate(_LensDirt.x);
     float aspect = _VideoTexelSize.z / max(_VideoTexelSize.w, 1.0);
     float2 p = float2(uv.x * aspect, uv.y);
-    float2 seed = _LensDirt.y * float2(17.31, 31.73);
+    // The seed moves the pattern within a bounded patch of the noise: far from zero the hash loses float precision and the
+    // blots turn into blocks.
+    float2 seed = frac(_LensDirt.y * float2(0.1731, 0.3173)) * 64.0;
 
     // The mud thrown up from the ground lands on the lower part of the lens first.
     float low = 1.0 - smoothstep(0.0, 0.9, uv.y);
